@@ -1,3 +1,11 @@
+package com.salon.salon_booking.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+
 @Entity
 @Table(name="users")
 
@@ -11,7 +19,7 @@ public class User{
     private String name;
 
     private String email;
-    private String Password;
+    private String password;
 
     private String role;
 
@@ -22,7 +30,7 @@ public class User{
     public User(String name,String email,String password,String role){
         this.name=name;
         this.email=email;
-        this.Password=password;
+        this.password=password;
         this.role=role;
     }
 
