@@ -1,10 +1,12 @@
-
 package com.salon.salon_booking.controller;
 
 import com.salon.salon_booking.entity.User;
-import com.salon.salon_booking.services.UserService;
+import com.salon.salon_booking.service.UserService;
+import com.salon.salon_booking.dto.UserRequestDTO;
+import com.salon.salon_booking.dto.UserResponseDTO;
 
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -17,19 +19,22 @@ public class UserController {
         this.userService = userService;
     }
 
-    // Get all users
+    @PostMapping("/register")
+    public UserResponseDTO registerUser(
+            @RequestBody UserRequestDTO request) {
+
+        return userService.registerUser(request);
+    }
+
     @GetMapping
     public List<User> getAllUsers() {
         return userService.getAllUsers();
     }
 
-    // Get user by ID
     @GetMapping("/{id}")
     public User getUserById(@PathVariable Long id) {
         return userService.getUserById(id)
                 .orElseThrow(() -> new RuntimeException("User not found"));
     }
 }
-
-    
 
