@@ -1,3 +1,4 @@
+
 package com.salon.salon_booking.dto;
 
 public class LoginResponseDTO {
@@ -7,14 +8,16 @@ public class LoginResponseDTO {
     private String email;
     private String role;
     private String message;
+    private String token;
 
     public LoginResponseDTO(Long id, String name, String email,
-                            String role, String message) {
+                            String role, String message, String token) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.role = role;
         this.message = message;
+        this.token = token;
     }
 
     public Long getId() {
@@ -35,5 +38,9 @@ public class LoginResponseDTO {
 
     public String getMessage() {
         return message;
+    }
+
+    public String getToken() {
+        return token;
     }
 }
